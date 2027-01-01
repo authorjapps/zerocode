@@ -2,6 +2,8 @@ package org.jsmart.zerocode.core.report;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jsmart.zerocode.core.di.provider.ObjectMapperProvider;
+import org.jsmart.zerocode.core.domain.reports.ZeroCodeExecResult;
+import org.jsmart.zerocode.core.domain.reports.ZeroCodeReport;
 import org.jsmart.zerocode.core.domain.reports.ZeroCodeReportStep;
 import org.jsmart.zerocode.core.domain.reports.csv.ZeroCodeCsvReport;
 import org.junit.Before;
@@ -10,14 +12,18 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import java.util.Properties;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.CoreMatchers.containsString;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.core.Is.is;
 import static org.jsmart.zerocode.core.constants.ZeroCodeReportConstants.RESULT_FAIL;
 import static org.jsmart.zerocode.core.constants.ZeroCodeReportConstants.RESULT_PASS;
@@ -320,6 +326,42 @@ public class ZeroCodeReportGeneratorImplTest {
         // Both delay values right-padded to same field width: "    1000.0" and "       1.0"
         assertThat(table, containsString("    1000.0 |"));
         assertThat(table, containsString("       1.0 |"));
+    }
+
+    // -------------------------------------------------------------------------
+    // CSV rows - meta
+    // -------------------------------------------------------------------------
+
+    private static ZeroCodeExecResult execResult(String scenario, Map<String, List<String>> meta) {
+        LocalDateTime now = LocalDateTime.now();
+        ZeroCodeReportStep step = new ZeroCodeReportStep(0, "step", "", "GET", "corr-id", "GET",
+                now, now, 1.0, RESULT_PASS, null, null, null, null);
+        return new ZeroCodeExecResult(scenario, 0, Collections.singletonList(step), meta);
+    }
+
+    @Test
+    public void generateCsvReport_scenarioWithoutMetaDoesNotGetTheMetaOfThePreviousRow() {
+        Map<String, List<String>> bobMeta = Collections.singletonMap("authors", Collections.singletonList("Bob"));
+        ZeroCodeReport report = new ZeroCodeReport(LocalDateTime.now(), Arrays.asList(
+                execResult("With meta", bobMeta),
+                execResult("Without meta", null)));
+
+        List<ZeroCodeCsvReport> rows = new ArrayList<>();
+        ZeroCodeReportGeneratorImpl generator = new ZeroCodeReportGeneratorImpl(mapper) {
+            @Override
+            public List<ZeroCodeReport> readZeroCodeReportsByPath(String reportsFolder) {
+                return Collections.singletonList(report);
+            }
+
+            @Override
+            public void generateCsvReport(List<ZeroCodeCsvReport> zeroCodeCsvReportRows) {
+                rows.addAll(zeroCodeCsvReportRows);
+            }
+        };
+        generator.generateCsvReport();
+
+        assertThat(rows.get(0).getMetaAuthors(), is("Bob"));
+        assertThat(rows.get(1).getMetaAuthors(), nullValue());
     }
 
 }

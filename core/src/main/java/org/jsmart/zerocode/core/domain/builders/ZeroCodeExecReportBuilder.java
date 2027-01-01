@@ -2,7 +2,6 @@ package org.jsmart.zerocode.core.domain.builders;
 
 import org.jsmart.zerocode.core.domain.reports.ZeroCodeReportStep;
 import org.jsmart.zerocode.core.domain.reports.ZeroCodeExecResult;
-import org.jsmart.zerocode.core.domain.ScenarioSpec;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,7 +12,7 @@ public class ZeroCodeExecReportBuilder {
     private String scenarioName;
     private Integer loop;
     private List<ZeroCodeReportStep> steps = Collections.synchronizedList(new ArrayList());
-    private Map<String, List<String>> meta = ScenarioSpec.getMeta();
+    private Map<String, List<String>> meta;
 
     public static ZeroCodeExecReportBuilder newInstance() {
         return new ZeroCodeExecReportBuilder();
@@ -31,6 +30,11 @@ public class ZeroCodeExecReportBuilder {
 
     public ZeroCodeExecReportBuilder loop(Integer loop) {
         this.loop = loop;
+        return this;
+    }
+
+    public ZeroCodeExecReportBuilder meta(Map<String, List<String>> meta) {
+        this.meta = meta;
         return this;
     }
 

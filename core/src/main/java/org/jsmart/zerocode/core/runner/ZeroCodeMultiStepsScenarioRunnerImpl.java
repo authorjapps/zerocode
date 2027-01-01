@@ -138,7 +138,8 @@ public class ZeroCodeMultiStepsScenarioRunnerImpl implements ZeroCodeMultiStepsS
 
             resultReportBuilder = newInstance()
                     .loop(scnCount)
-                    .scenarioName(parameterizedScenario.getScenarioName());
+                    .scenarioName(parameterizedScenario.getScenarioName())
+                    .meta(parameterizedScenario.getMeta());
 
             wasExecSuccessful = executeSteps(notifier, description, scenarioExecutionState, parameterizedScenario);
 

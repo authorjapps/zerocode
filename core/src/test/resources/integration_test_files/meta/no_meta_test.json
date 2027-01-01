@@ -1,0 +1,14 @@
+{
+    "scenarioName": "Meta - scenario without meta",
+    "steps": [
+        {
+            "name": "echo_id",
+            "request": {
+                "id": 3
+            },
+            "assertions": {
+                "id": 3
+            }
+        }
+    ]
+}

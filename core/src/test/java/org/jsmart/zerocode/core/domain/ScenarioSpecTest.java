@@ -16,6 +16,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.hasItem;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 
@@ -137,5 +138,16 @@ public class ScenarioSpecTest {
 
         assertThat(scenarioSpec.getParameterized().getValueSource(), hasItem("hello"));
         assertThat(scenarioSpec.getParameterized().getCsvSource(), hasItem("1,        2,        200"));
+    }
+
+    @Test
+    public void testMeta_isNotSharedBetweenScenarios() throws Exception {
+        ScenarioSpec alice = mapper.readValue("{\"scenarioName\": \"A\", \"meta\": {\"authors\": [\"Alice\"]}}", ScenarioSpec.class);
+        ScenarioSpec bob = mapper.readValue("{\"scenarioName\": \"B\", \"meta\": {\"authors\": [\"Bob\"]}}", ScenarioSpec.class);
+        ScenarioSpec noMeta = mapper.readValue("{\"scenarioName\": \"C\"}", ScenarioSpec.class);
+
+        assertThat(alice.getMeta().get("authors"), hasItem("Alice"));
+        assertThat(bob.getMeta().get("authors"), hasItem("Bob"));
+        assertThat(noMeta.getMeta(), nullValue());
     }
 }

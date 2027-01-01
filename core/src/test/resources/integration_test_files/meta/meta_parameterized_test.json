@@ -1,0 +1,23 @@
+{
+    "scenarioName": "Meta - parameterized scenario by Carol",
+    "steps": [
+        {
+            "name": "echo_name",
+            "request": {
+                "name": "${0}"
+            },
+            "assertions": {
+                "name": "$NOT.NULL"
+            }
+        }
+    ],
+    "parameterized": {
+        "valueSource": [
+            "hello",
+            "world"
+        ]
+    },
+    "meta": {
+        "authors": ["Carol"]
+    }
+}

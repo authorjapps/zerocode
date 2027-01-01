@@ -168,4 +168,14 @@ public class ZeroCodeParameterizedProcessorImplTest {
             org.junit.Assert.assertTrue(ex.getMessage().contains("Available headers are: [id, name]."));
         }
     }
+
+    @Test
+    public void testProcessParameterized_keepsMeta() throws Exception {
+        String meta = "\"meta\": {\"authors\": [\"Carol\"]}";
+        ScenarioSpec values = mapper.readValue("{\"parameterized\": {\"valueSource\": [\"hello\"]}, " + meta + "}", ScenarioSpec.class);
+        ScenarioSpec csv = mapper.readValue("{\"parameterized\": {\"csvSource\": [\"1, 2\"]}, " + meta + "}", ScenarioSpec.class);
+
+        assertThat(parameterizedProcessor.resolveParameterized(values, 0).getMeta().get("authors").get(0), is("Carol"));
+        assertThat(parameterizedProcessor.resolveParameterized(csv, 0).getMeta().get("authors").get(0), is("Carol"));
+    }
 }
