@@ -1,0 +1,18 @@
+{
+    "scenarioName": "Meta - scenario by Bob",
+    "steps": [
+        {
+            "name": "echo_id",
+            "request": {
+                "id": 2
+            },
+            "assertions": {
+                "id": 2
+            }
+        }
+    ],
+    "meta": {
+        "authors": ["Bob"],
+        "tickets": ["GT-312"]
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "scenarioName": "Meta - scenario by Alice",
+    "steps": [
+        {
+            "name": "echo_id",
+            "request": {
+                "id": 1
+            },
+            "assertions": {
+                "id": 1
+            }
+        }
+    ],
+    "meta": {
+        "authors": ["Alice"],
+        "tickets": ["ISSUE-207"],
+        "categories": ["sit1", "sit2"]
+    }
+}
